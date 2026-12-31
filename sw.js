@@ -1,8 +1,8 @@
 /* lare: copia per l'uso senza rete. Cambia VERSIONE a ogni pubblicazione. */
-const VERSIONE = 'lare-1.1.1';
-const FILE = ["./", "./index.html", "./lare-1.1.js", "./manifest.webmanifest", "./icona-192.png", "./icona-512.png", "./icona-180.png", "./fonts/space-grotesk-latin-400-normal.woff2", "./fonts/space-grotesk-latin-500-normal.woff2", "./fonts/space-grotesk-latin-600-normal.woff2", "./fonts/space-grotesk-latin-700-normal.woff2", "./fonts/space-mono-latin-400-normal.woff2", "./fonts/space-mono-latin-700-normal.woff2", "./fonts/poppins-latin-600-normal.woff2", "./fonts/poppins-latin-700-normal.woff2"];
+const VERSIONE = 'lare-1.1.2';
+const FILE = ["./", "./index.html", "./lare-1.1.js", "./manifest.webmanifest", "./casa-192.png", "./casa-512.png", "./casa-180.png", "./fonts/space-grotesk-latin-400-normal.woff2", "./fonts/space-grotesk-latin-500-normal.woff2", "./fonts/space-grotesk-latin-600-normal.woff2", "./fonts/space-grotesk-latin-700-normal.woff2", "./fonts/space-mono-latin-400-normal.woff2", "./fonts/space-mono-latin-700-normal.woff2", "./fonts/poppins-latin-600-normal.woff2", "./fonts/poppins-latin-700-normal.woff2"];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSIONE).then(c => c.addAll(FILE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSIONE).then(c => c.addAll(FILE.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
